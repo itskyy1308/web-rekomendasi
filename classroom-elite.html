@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Classroom of the Elite — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="detail">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="komik.html">Komik</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ DETAIL CONTENT (statis, tanpa JS) ============ -->
+  <section class="detail-hero">
+    <div class="container">
+      <a href="anime.html" class="back-link">← Kembali ke Anime</a>
+      <div class="detail-grid">
+
+        <div class="detail-poster">
+          <img src="assets/posters/classroom-elite.jpg" alt="Poster Classroom of the Elite"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="poster-fallback" style="display:none;">Classroom of the Elite</div>
+        </div>
+
+        <div>
+          <div class="detail-meta-row">
+            <span class="type-badge anime">anime</span>
+          </div>
+          <h1 class="detail-title">Classroom of the Elite</h1>
+          <div class="detail-genres">
+            <span class="genre-tag">drama</span>
+            <span class="genre-tag">school</span>
+            <span class="genre-tag">psychological</span>
+          </div>
+          <div class="detail-info-row">
+            <div class="detail-info-item">
+              <div class="label">Rating</div>
+              <div class="value detail-rating">★ 4.8</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Tahun Rilis</div>
+              <div class="value">2017</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Status</div>
+              <div class="value">Berjalan</div>
+            </div>
+          </div>
+
+          <div class="season-info-box">
+            <div class="season-info-row">
+              <div class="detail-info-item">
+                <div class="label">Jumlah Season</div>
+                <div class="value">4 Season</div>
+              </div>
+              <div class="detail-info-item">
+                <div class="label">Total Episode</div>
+                <div class="value">54</div>
+              </div>
+            </div>
+            <p class="season-note">4 season (S1: 12 ep, S2: 13 ep, S3: 13 ep, S4: 16 ep). Season 4 sedang tayang sejak April 2026.</p>
+          </div>
+
+          <p class="detail-synopsis">Di sebuah SMA elit yang sistem penilaiannya jauh lebih kompleks dari sekolah biasa, Ayanokouji yang tampak biasa-biasa saja ternyata menyimpan kemampuan dan strategi yang tajam. Cerita ini mengeksplorasi persaingan, manipulasi, dan dinamika kelas yang penuh tekanan psikologis.</p>
+
+          <div class="detail-actions">
+            <input type="checkbox" class="fav-checkbox" id="fav-detail-classroom-elite" data-id="classroom-elite" style="position:absolute; opacity:0; pointer-events:none;">
+            <label for="fav-detail-classroom-elite" class="btn btn-primary detail-fav-label" style="cursor:pointer;">
+              <span class="fav-label-text">♡ Simpan ke Favorit</span>
+            </label>
+            <a href="anime.html" class="btn btn-secondary">← Kembali ke Anime</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

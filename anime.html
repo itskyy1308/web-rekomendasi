@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anime — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="anime">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html" class="active">Anime</a></li>
+        <li><a href="komik.html">Komik</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HEADER ============ -->
+  <header class="hero" style="padding-bottom: 32px;">
+    <div class="container">
+      <span class="eyebrow">anime</span>
+      <h1 class="hero-title" style="font-size: clamp(1.7rem, 4vw, 2.4rem);">
+        Jelajahi Anime
+      </h1>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Cari judul anime..."
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ GENRE FILTER + GRID ============ -->
+  <!-- TAMBAH ANIME BARU: copy salah satu blok <a class="card-link"> di bawah,
+       ganti semua isinya, lalu buat juga file detail-nya (copy salah satu
+       file detail anime yang ada, misal black-clover.html, sebagai contoh). -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+
+      <input type="radio" name="genre-filter" id="filter-all" class="filter-radio" checked>
+      <input type="radio" name="genre-filter" id="filter-action" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-romance" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-fantasy" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-school" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-comedy" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-drama" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-slice" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-psychological" class="filter-radio">
+
+      <div class="filter-row" id="filter-row">
+        <label for="filter-all" class="filter-btn" data-filter="all">Semua</label>
+        <label for="filter-action" class="filter-btn" data-filter="action">Action</label>
+        <label for="filter-romance" class="filter-btn" data-filter="romance">Romance</label>
+        <label for="filter-fantasy" class="filter-btn" data-filter="fantasy">Fantasy</label>
+        <label for="filter-school" class="filter-btn" data-filter="school">School</label>
+        <label for="filter-comedy" class="filter-btn" data-filter="comedy">Comedy</label>
+        <label for="filter-drama" class="filter-btn" data-filter="drama">Drama</label>
+        <label for="filter-slice" class="filter-btn" data-filter="slice">Slice of Life</label>
+        <label for="filter-psychological" class="filter-btn" data-filter="psychological">Psychological</label>
+      </div>
+
+      <div class="grid" id="browse-grid">
+
+        <!-- 1. Black Clover -->
+        <a href="black-clover.html" class="card-link">
+          <div class="card genre-action genre-fantasy genre-comedy" data-id="black-clover" data-title="black clover">
+            <div class="card-poster">
+              <img src="assets/posters/black-clover.jpg" alt="Poster Black Clover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Black Clover</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-black-clover" data-id="black-clover" onclick="event.stopPropagation()">
+              <label for="fav-black-clover" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Black Clover</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.6</div>
+                <span class="card-season-info">4 Season · 170 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2. Classroom of the Elite -->
+        <a href="classroom-elite.html" class="card-link">
+          <div class="card genre-drama genre-school genre-psychological" data-id="classroom-elite" data-title="classroom of the elite">
+            <div class="card-poster">
+              <img src="assets/posters/classroom-elite.jpg" alt="Poster Classroom of the Elite"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Classroom of the Elite</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-classroom-elite" data-id="classroom-elite" onclick="event.stopPropagation()">
+              <label for="fav-classroom-elite" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Classroom of the Elite</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.8</div>
+                <span class="card-season-info">4 Season · 54 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. Tsue to Tsurugi no Wistoria -->
+        <a href="wistoria.html" class="card-link">
+          <div class="card genre-action genre-fantasy genre-school" data-id="wistoria" data-title="tsue to tsurugi no wistoria">
+            <div class="card-poster">
+              <img src="assets/posters/wistoria.jpg" alt="Poster Tsue to Tsurugi no Wistoria"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Tsue to Tsurugi no Wistoria</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-wistoria" data-id="wistoria" onclick="event.stopPropagation()">
+              <label for="fav-wistoria" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Tsue to Tsurugi no Wistoria</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.5</div>
+                <span class="card-season-info">2 Season · 24 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. Otonari no Tenshi-sama -->
+        <a href="otonari-tenshi.html" class="card-link">
+          <div class="card genre-romance genre-slice genre-comedy" data-id="otonari-tenshi" data-title="otonari no tenshi-sama">
+            <div class="card-poster">
+              <img src="assets/posters/otonari-tenshi.jpg" alt="Poster Otonari no Tenshi-sama"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Otonari no Tenshi-sama</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-otonari-tenshi" data-id="otonari-tenshi" onclick="event.stopPropagation()">
+              <label for="fav-otonari-tenshi" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Otonari no Tenshi-sama</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.6</div>
+                <span class="card-season-info">2 Season · berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5. Gotoubun no Hanayome -->
+        <a href="gotoubun.html" class="card-link">
+          <div class="card genre-romance genre-comedy genre-school" data-id="gotoubun" data-title="gotoubun no hanayome">
+            <div class="card-poster">
+              <img src="assets/posters/gotoubun.jpg" alt="Poster Gotoubun no Hanayome"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Gotoubun no Hanayome</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-gotoubun" data-id="gotoubun" onclick="event.stopPropagation()">
+              <label for="fav-gotoubun" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Gotoubun no Hanayome</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.7</div>
+                <span class="card-season-info">2 Season · 24 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- ===== TAMBAHKAN ANIME BARU DI SINI ===== -->
+        <!-- Copy salah satu blok <a class="card-link">...</a> di atas,
+             lalu ganti: href, class genre-xxx, data-id, data-title,
+             src poster, judul, rating, dan info season/episode. -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

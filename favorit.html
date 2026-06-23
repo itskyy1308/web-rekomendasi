@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Favorit — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="favorit">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="komik.html">Komik</a></li>
+        <li><a href="favorit.html" class="active">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HEADER ============ -->
+  <header class="hero" style="padding-bottom: 32px;">
+    <div class="container">
+      <span class="eyebrow">favorit</span>
+      <h1 class="hero-title" style="font-size: clamp(1.7rem, 4vw, 2.4rem);">
+        Koleksi Favoritmu
+      </h1>
+      <p class="hero-desc">
+        Kamu sudah menyimpan <span class="fav-count" id="fav-count-num">0</span> judul.
+        Data ini tersimpan otomatis di browser kamu (localStorage).
+      </p>
+    </div>
+  </header>
+
+  <!-- ============ FAVORIT GRID ============ -->
+  <!-- Semua 10 kartu ditulis statis di HTML. script.js (sangat minimal)
+       hanya menyembunyikan kartu yang belum kamu tandai sebagai favorit,
+       berdasarkan data di localStorage. -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+
+      <div class="empty-state" id="empty-favorit" style="display:none;">
+        <div class="icon">💔</div>
+        <p>Belum ada favorit. Yuk jelajahi dan simpan judul kesukaanmu di halaman Browse!</p>
+      </div>
+
+      <div class="grid" id="fav-grid">
+
+        <!-- 1. Solo Leveling -->
+        <a href="solo-leveling.html" class="card-link">
+          <div class="card genre-action genre-fantasy" data-id="solo-leveling" data-title="solo leveling">
+            <div class="card-poster">
+              <img src="assets/posters/solo-leveling.jpg" alt="Poster Solo Leveling"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Solo Leveling</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-solo-leveling" data-id="solo-leveling" onclick="event.stopPropagation()">
+              <label for="favpage-solo-leveling" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Solo Leveling</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.9</div>
+                <span class="card-season-info">179+ chapter</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2. The Extra's Academy Survival Guide -->
+        <a href="extras-academy.html" class="card-link">
+          <div class="card genre-fantasy genre-school genre-comedy" data-id="extras-academy" data-title="the extra's academy survival guide">
+            <div class="card-poster">
+              <img src="assets/posters/extras-academy.jpg" alt="Poster The Extra's Academy Survival Guide"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">The Extra's Academy Survival Guide</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-extras-academy" data-id="extras-academy" onclick="event.stopPropagation()">
+              <label for="favpage-extras-academy" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>The Extra's Academy Survival Guide</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.5</div>
+                <span class="card-season-info">Chapter berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. Pick Me Up -->
+        <a href="pick-me-up.html" class="card-link">
+          <div class="card genre-fantasy genre-action genre-drama" data-id="pick-me-up" data-title="pick me up">
+            <div class="card-poster">
+              <img src="assets/posters/pick-me-up.jpg" alt="Poster Pick Me Up"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Pick Me Up</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-pick-me-up" data-id="pick-me-up" onclick="event.stopPropagation()">
+              <label for="favpage-pick-me-up" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Pick Me Up</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.6</div>
+                <span class="card-season-info">199+ chapter</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. Ao no Hako -->
+        <a href="ao-no-hako.html" class="card-link">
+          <div class="card genre-romance genre-sports genre-school" data-id="ao-no-hako" data-title="ao no hako (blue box)">
+            <div class="card-poster">
+              <img src="assets/posters/ao-no-hako.jpg" alt="Poster Ao no Hako"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Ao no Hako</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-ao-no-hako" data-id="ao-no-hako" onclick="event.stopPropagation()">
+              <label for="favpage-ao-no-hako" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Ao no Hako (Blue Box)</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.7</div>
+                <span class="card-season-info">Chapter berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5. Kaoru Hana wa Rin to Saku -->
+        <a href="kaoru-hana.html" class="card-link">
+          <div class="card genre-romance genre-school genre-drama" data-id="kaoru-hana" data-title="kaoru hana wa rin to saku">
+            <div class="card-poster">
+              <img src="assets/posters/kaoru-hana.jpg" alt="Poster Kaoru Hana wa Rin to Saku"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Kaoru Hana wa Rin to Saku</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-kaoru-hana" data-id="kaoru-hana" onclick="event.stopPropagation()">
+              <label for="favpage-kaoru-hana" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Kaoru Hana wa Rin to Saku</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.8</div>
+                <span class="card-season-info">Chapter berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 6. Black Clover -->
+        <a href="black-clover.html" class="card-link">
+          <div class="card genre-action genre-fantasy genre-comedy" data-id="black-clover" data-title="black clover">
+            <div class="card-poster">
+              <img src="assets/posters/black-clover.jpg" alt="Poster Black Clover"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Black Clover</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-black-clover" data-id="black-clover" onclick="event.stopPropagation()">
+              <label for="favpage-black-clover" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Black Clover</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.6</div>
+                <span class="card-season-info">4 Season · 170 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 7. Classroom of the Elite -->
+        <a href="classroom-elite.html" class="card-link">
+          <div class="card genre-drama genre-school genre-psychological" data-id="classroom-elite" data-title="classroom of the elite">
+            <div class="card-poster">
+              <img src="assets/posters/classroom-elite.jpg" alt="Poster Classroom of the Elite"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Classroom of the Elite</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-classroom-elite" data-id="classroom-elite" onclick="event.stopPropagation()">
+              <label for="favpage-classroom-elite" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Classroom of the Elite</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.8</div>
+                <span class="card-season-info">4 Season · 54 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 8. Tsue to Tsurugi no Wistoria -->
+        <a href="wistoria.html" class="card-link">
+          <div class="card genre-action genre-fantasy genre-school" data-id="wistoria" data-title="tsue to tsurugi no wistoria">
+            <div class="card-poster">
+              <img src="assets/posters/wistoria.jpg" alt="Poster Tsue to Tsurugi no Wistoria"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Tsue to Tsurugi no Wistoria</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-wistoria" data-id="wistoria" onclick="event.stopPropagation()">
+              <label for="favpage-wistoria" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Tsue to Tsurugi no Wistoria</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.5</div>
+                <span class="card-season-info">2 Season · 24 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 9. Otonari no Tenshi-sama -->
+        <a href="otonari-tenshi.html" class="card-link">
+          <div class="card genre-romance genre-slice genre-comedy" data-id="otonari-tenshi" data-title="otonari no tenshi-sama">
+            <div class="card-poster">
+              <img src="assets/posters/otonari-tenshi.jpg" alt="Poster Otonari no Tenshi-sama"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Otonari no Tenshi-sama</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-otonari-tenshi" data-id="otonari-tenshi" onclick="event.stopPropagation()">
+              <label for="favpage-otonari-tenshi" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Otonari no Tenshi-sama</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.6</div>
+                <span class="card-season-info">2 Season · berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 10. Gotoubun no Hanayome -->
+        <a href="gotoubun.html" class="card-link">
+          <div class="card genre-romance genre-comedy genre-school" data-id="gotoubun" data-title="gotoubun no hanayome">
+            <div class="card-poster">
+              <img src="assets/posters/gotoubun.jpg" alt="Poster Gotoubun no Hanayome"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Gotoubun no Hanayome</div>
+              <span class="type-badge anime">anime</span>
+              <input type="checkbox" class="fav-checkbox" id="favpage-gotoubun" data-id="gotoubun" onclick="event.stopPropagation()">
+              <label for="favpage-gotoubun" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Gotoubun no Hanayome</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.7</div>
+                <span class="card-season-info">2 Season · 24 eps</span>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

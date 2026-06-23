@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otonari no Tenshi-sama — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="detail">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="komik.html">Komik</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ DETAIL CONTENT (statis, tanpa JS) ============ -->
+  <section class="detail-hero">
+    <div class="container">
+      <a href="anime.html" class="back-link">← Kembali ke Anime</a>
+      <div class="detail-grid">
+
+        <div class="detail-poster">
+          <img src="assets/posters/otonari-tenshi.jpg" alt="Poster Otonari no Tenshi-sama"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="poster-fallback" style="display:none;">Otonari no Tenshi-sama</div>
+        </div>
+
+        <div>
+          <div class="detail-meta-row">
+            <span class="type-badge anime">anime</span>
+          </div>
+          <h1 class="detail-title">Otonari no Tenshi-sama</h1>
+          <div class="detail-genres">
+            <span class="genre-tag">romance</span>
+            <span class="genre-tag">slice of life</span>
+            <span class="genre-tag">comedy</span>
+          </div>
+          <div class="detail-info-row">
+            <div class="detail-info-item">
+              <div class="label">Rating</div>
+              <div class="value detail-rating">★ 4.6</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Tahun Rilis</div>
+              <div class="value">2023</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Status</div>
+              <div class="value">Berjalan</div>
+            </div>
+          </div>
+
+          <div class="season-info-box">
+            <div class="season-info-row">
+              <div class="detail-info-item">
+                <div class="label">Jumlah Season</div>
+                <div class="value">2 Season</div>
+              </div>
+              <div class="detail-info-item">
+                <div class="label">Total Episode</div>
+                <div class="value">berjalan, belum final</div>
+              </div>
+            </div>
+            <p class="season-note">2 season (S1: 12 ep tahun 2023). Season 2 sedang tayang sejak April 2026, jumlah episode belum final.</p>
+          </div>
+
+          <p class="detail-synopsis">Mahiru, gadis tetangga yang dijuluki 'malaikat' karena kesempurnaannya, justru menunjukkan sisi paling natural dan hangat di depan Amane, tetangga sekamarnya yang berantakan. Cerita slice of life ini menyoroti kedekatan keduanya yang tumbuh lewat hal-hal kecil sehari-hari.</p>
+
+          <div class="detail-actions">
+            <input type="checkbox" class="fav-checkbox" id="fav-detail-otonari-tenshi" data-id="otonari-tenshi" style="position:absolute; opacity:0; pointer-events:none;">
+            <label for="fav-detail-otonari-tenshi" class="btn btn-primary detail-fav-label" style="cursor:pointer;">
+              <span class="fav-label-text">♡ Simpan ke Favorit</span>
+            </label>
+            <a href="anime.html" class="btn btn-secondary">← Kembali ke Anime</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

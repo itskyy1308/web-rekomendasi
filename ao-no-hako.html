@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ao no Hako (Blue Box) — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="detail">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="komik.html">Komik</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ DETAIL CONTENT (statis, tanpa JS) ============ -->
+  <section class="detail-hero">
+    <div class="container">
+      <a href="komik.html" class="back-link">← Kembali ke Komik</a>
+      <div class="detail-grid">
+
+        <div class="detail-poster">
+          <img src="assets/posters/ao-no-hako.jpg" alt="Poster Ao no Hako (Blue Box)"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="poster-fallback" style="display:none;">Ao no Hako (Blue Box)</div>
+        </div>
+
+        <div>
+          <div class="detail-meta-row">
+            <span class="type-badge komik">komik</span>
+          </div>
+          <h1 class="detail-title">Ao no Hako (Blue Box)</h1>
+          <div class="detail-genres">
+            <span class="genre-tag">romance</span>
+            <span class="genre-tag">sports</span>
+            <span class="genre-tag">school</span>
+          </div>
+          <div class="detail-info-row">
+            <div class="detail-info-item">
+              <div class="label">Rating</div>
+              <div class="value detail-rating">★ 4.7</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Tahun Rilis</div>
+              <div class="value">2021</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Status</div>
+              <div class="value">Berjalan</div>
+            </div>
+          </div>
+
+          <div class="season-info-box">
+            <div class="detail-info-item">
+              <div class="label">Progres Cerita</div>
+              <div class="value">Masih berjalan, jumlah chapter terus bertambah</div>
+            </div>
+          </div>
+
+          <p class="detail-synopsis">Taiki, pemain bulu tangkis SMA, tinggal serumah dengan Chinatsu, senior yang ia kagumi dan juga atlet badminton berprestasi. Cerita ini mengikuti perkembangan perasaan keduanya yang tumbuh perlahan, diselingi semangat berlatih dan mengejar mimpi masing-masing di dunia olahraga.</p>
+
+          <div class="detail-actions">
+            <input type="checkbox" class="fav-checkbox" id="fav-detail-ao-no-hako" data-id="ao-no-hako" style="position:absolute; opacity:0; pointer-events:none;">
+            <label for="fav-detail-ao-no-hako" class="btn btn-primary detail-fav-label" style="cursor:pointer;">
+              <span class="fav-label-text">♡ Simpan ke Favorit</span>
+            </label>
+            <a href="komik.html" class="btn btn-secondary">← Kembali ke Komik</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

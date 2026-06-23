@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komik — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="komik">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="komik.html" class="active">Komik</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ HEADER ============ -->
+  <header class="hero" style="padding-bottom: 32px;">
+    <div class="container">
+      <span class="eyebrow">komik</span>
+      <h1 class="hero-title" style="font-size: clamp(1.7rem, 4vw, 2.4rem);">
+        Jelajahi Komik &amp; Manhwa
+      </h1>
+
+      <div class="search-bar">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Cari judul komik..."
+        />
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ GENRE FILTER + GRID ============ -->
+  <!-- TAMBAH KOMIK BARU: copy salah satu blok <a class="card-link"> di bawah,
+       ganti semua isinya, lalu buat juga file detail-nya (copy salah satu
+       file detail komik yang ada, misal solo-leveling.html, sebagai contoh). -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+
+      <input type="radio" name="genre-filter" id="filter-all" class="filter-radio" checked>
+      <input type="radio" name="genre-filter" id="filter-action" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-romance" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-fantasy" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-school" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-comedy" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-drama" class="filter-radio">
+      <input type="radio" name="genre-filter" id="filter-sports" class="filter-radio">
+
+      <div class="filter-row" id="filter-row">
+        <label for="filter-all" class="filter-btn" data-filter="all">Semua</label>
+        <label for="filter-action" class="filter-btn" data-filter="action">Action</label>
+        <label for="filter-romance" class="filter-btn" data-filter="romance">Romance</label>
+        <label for="filter-fantasy" class="filter-btn" data-filter="fantasy">Fantasy</label>
+        <label for="filter-school" class="filter-btn" data-filter="school">School</label>
+        <label for="filter-comedy" class="filter-btn" data-filter="comedy">Comedy</label>
+        <label for="filter-drama" class="filter-btn" data-filter="drama">Drama</label>
+        <label for="filter-sports" class="filter-btn" data-filter="sports">Sports</label>
+      </div>
+
+      <div class="grid" id="browse-grid">
+
+        <!-- 1. Solo Leveling -->
+        <a href="solo-leveling.html" class="card-link">
+          <div class="card genre-action genre-fantasy" data-id="solo-leveling" data-title="solo leveling">
+            <div class="card-poster">
+              <img src="assets/posters/solo-leveling.jpg" alt="Poster Solo Leveling"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Solo Leveling</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-solo-leveling" data-id="solo-leveling" onclick="event.stopPropagation()">
+              <label for="fav-solo-leveling" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Solo Leveling</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.9</div>
+                <span class="card-season-info">179+ chapter</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2. The Extra's Academy Survival Guide -->
+        <a href="extras-academy.html" class="card-link">
+          <div class="card genre-fantasy genre-school genre-comedy" data-id="extras-academy" data-title="the extra's academy survival guide">
+            <div class="card-poster">
+              <img src="assets/posters/extras-academy.jpg" alt="Poster The Extra's Academy Survival Guide"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">The Extra's Academy Survival Guide</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-extras-academy" data-id="extras-academy" onclick="event.stopPropagation()">
+              <label for="fav-extras-academy" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>The Extra's Academy Survival Guide</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.5</div>
+                <span class="card-season-info">Chapter berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 3. Pick Me Up -->
+        <a href="pick-me-up.html" class="card-link">
+          <div class="card genre-fantasy genre-action genre-drama" data-id="pick-me-up" data-title="pick me up">
+            <div class="card-poster">
+              <img src="assets/posters/pick-me-up.jpg" alt="Poster Pick Me Up"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Pick Me Up</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-pick-me-up" data-id="pick-me-up" onclick="event.stopPropagation()">
+              <label for="fav-pick-me-up" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Pick Me Up</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.6</div>
+                <span class="card-season-info">199+ chapter</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4. Ao no Hako -->
+        <a href="ao-no-hako.html" class="card-link">
+          <div class="card genre-romance genre-sports genre-school" data-id="ao-no-hako" data-title="ao no hako (blue box)">
+            <div class="card-poster">
+              <img src="assets/posters/ao-no-hako.jpg" alt="Poster Ao no Hako"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Ao no Hako</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-ao-no-hako" data-id="ao-no-hako" onclick="event.stopPropagation()">
+              <label for="fav-ao-no-hako" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Ao no Hako (Blue Box)</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.7</div>
+                <span class="card-season-info">Chapter berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5. Kaoru Hana wa Rin to Saku -->
+        <a href="kaoru-hana.html" class="card-link">
+          <div class="card genre-romance genre-school genre-drama" data-id="kaoru-hana" data-title="kaoru hana wa rin to saku">
+            <div class="card-poster">
+              <img src="assets/posters/kaoru-hana.jpg" alt="Poster Kaoru Hana wa Rin to Saku"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+              <div class="poster-fallback" style="display:none;">Kaoru Hana wa Rin to Saku</div>
+              <span class="type-badge komik">komik</span>
+              <input type="checkbox" class="fav-checkbox" id="fav-kaoru-hana" data-id="kaoru-hana" onclick="event.stopPropagation()">
+              <label for="fav-kaoru-hana" class="fav-checkbox-label" onclick="event.stopPropagation()" aria-label="Simpan ke favorit"></label>
+            </div>
+            <div class="card-body">
+              <h3>Kaoru Hana wa Rin to Saku</h3>
+              <div class="card-meta-row">
+                <div class="card-rating">★ 4.8</div>
+                <span class="card-season-info">Chapter berjalan</span>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <!-- ===== TAMBAHKAN KOMIK BARU DI SINI ===== -->
+        <!-- Copy salah satu blok <a class="card-link">...</a> di atas,
+             lalu ganti: href, class genre-xxx, data-id, data-title,
+             src poster, judul, rating, dan info chapter. -->
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

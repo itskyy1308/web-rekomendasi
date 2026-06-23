@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tsue to Tsurugi no Wistoria — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="detail">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="komik.html">Komik</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ DETAIL CONTENT (statis, tanpa JS) ============ -->
+  <section class="detail-hero">
+    <div class="container">
+      <a href="anime.html" class="back-link">← Kembali ke Anime</a>
+      <div class="detail-grid">
+
+        <div class="detail-poster">
+          <img src="assets/posters/wistoria.jpg" alt="Poster Tsue to Tsurugi no Wistoria"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="poster-fallback" style="display:none;">Tsue to Tsurugi no Wistoria</div>
+        </div>
+
+        <div>
+          <div class="detail-meta-row">
+            <span class="type-badge anime">anime</span>
+          </div>
+          <h1 class="detail-title">Tsue to Tsurugi no Wistoria</h1>
+          <div class="detail-genres">
+            <span class="genre-tag">action</span>
+            <span class="genre-tag">fantasy</span>
+            <span class="genre-tag">school</span>
+          </div>
+          <div class="detail-info-row">
+            <div class="detail-info-item">
+              <div class="label">Rating</div>
+              <div class="value detail-rating">★ 4.5</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Tahun Rilis</div>
+              <div class="value">2024</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Status</div>
+              <div class="value">Berjalan</div>
+            </div>
+          </div>
+
+          <div class="season-info-box">
+            <div class="season-info-row">
+              <div class="detail-info-item">
+                <div class="label">Jumlah Season</div>
+                <div class="value">2 Season</div>
+              </div>
+              <div class="detail-info-item">
+                <div class="label">Total Episode</div>
+                <div class="value">24</div>
+              </div>
+            </div>
+            <p class="season-note">2 season (S1: 12 ep tahun 2024, S2: 12 ep). Season 2 sedang tayang sejak April 2026.</p>
+          </div>
+
+          <p class="detail-synopsis">Di dunia yang menjunjung tinggi sihir tongkat, Wistoria justru lebih unggul menggunakan pedang, kemampuan yang dianggap kuno dan rendahan. Ia masuk ke akademi sihir bergaya militer untuk membuktikan bahwa jalannya sendiri tetap layak diperhitungkan.</p>
+
+          <div class="detail-actions">
+            <input type="checkbox" class="fav-checkbox" id="fav-detail-wistoria" data-id="wistoria" style="position:absolute; opacity:0; pointer-events:none;">
+            <label for="fav-detail-wistoria" class="btn btn-primary detail-fav-label" style="cursor:pointer;">
+              <span class="fav-label-text">♡ Simpan ke Favorit</span>
+            </label>
+            <a href="anime.html" class="btn btn-secondary">← Kembali ke Anime</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solo Leveling — AnimeList</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="detail">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="index.html" class="logo">Anime<span class="dot">List</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="anime.html">Anime</a></li>
+        <li><a href="komik.html">Komik</a></li>
+        <li><a href="favorit.html">Favorit</a></li>
+      </ul>
+      <button class="nav-toggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ DETAIL CONTENT (statis, tanpa JS) ============ -->
+  <section class="detail-hero">
+    <div class="container">
+      <a href="komik.html" class="back-link">← Kembali ke Komik</a>
+      <div class="detail-grid">
+
+        <div class="detail-poster">
+          <img src="assets/posters/solo-leveling.jpg" alt="Poster Solo Leveling"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="poster-fallback" style="display:none;">Solo Leveling</div>
+        </div>
+
+        <div>
+          <div class="detail-meta-row">
+            <span class="type-badge komik">komik</span>
+          </div>
+          <h1 class="detail-title">Solo Leveling</h1>
+          <div class="detail-genres">
+            <span class="genre-tag">action</span>
+            <span class="genre-tag">fantasy</span>
+          </div>
+          <div class="detail-info-row">
+            <div class="detail-info-item">
+              <div class="label">Rating</div>
+              <div class="value detail-rating">★ 4.9</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Tahun Rilis</div>
+              <div class="value">2018</div>
+            </div>
+            <div class="detail-info-item">
+              <div class="label">Status</div>
+              <div class="value">Tamat</div>
+            </div>
+          </div>
+
+          <div class="season-info-box">
+            <div class="detail-info-item">
+              <div class="label">Progres Cerita</div>
+              <div class="value">179+ chapter</div>
+            </div>
+          </div>
+
+          <p class="detail-synopsis">Sung Jin-Woo adalah hunter terlemah di dunianya, sering dianggap remeh dan nyaris kehilangan nyawa di setiap misi berbahaya. Semua berubah ketika ia mendapat kekuatan sistem rahasia yang memungkinkannya naik level seperti karakter game, mengubahnya perlahan menjadi sosok paling kuat di antara semua hunter.</p>
+
+          <div class="detail-actions">
+            <input type="checkbox" class="fav-checkbox" id="fav-detail-solo-leveling" data-id="solo-leveling" style="position:absolute; opacity:0; pointer-events:none;">
+            <label for="fav-detail-solo-leveling" class="btn btn-primary detail-fav-label" style="cursor:pointer;">
+              <span class="fav-label-text">♡ Simpan ke Favorit</span>
+            </label>
+            <a href="komik.html" class="btn btn-secondary">← Kembali ke Komik</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container">
+      © 2026 Anime<span class="dot">List</span> · Dibuat dengan HTML, CSS, &amp; sedikit JavaScript.
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
